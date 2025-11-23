@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تاكسي ليبيا - الخريطة المباشرة</title>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Map Container -->
+    <div id="map"></div>
+
+    <!-- Status Indicator -->
+    <div id="status-indicator" style="display: none;">
+        <div class="status-dot"></div>
+        <span id="status-text">متصل</span>
+        <button id="user-logout-btn"
+            style="margin-right: 10px; padding: 4px 10px; border-radius: 6px; border: none; background: #ef4444; color: white; cursor: pointer; font-size: 0.8rem; font-weight: bold;">خروج</button>
+    </div>
+
+    <!-- Setup Modal -->
+    <div id="modal-overlay">
+        <div class="glass-card">
+            <h1>تاكسي ليبيا 🚖</h1>
+            <p style="margin-bottom: 1.5rem; color: #94a3b8;">اختر مدينتك ودورك للبدء</p>
+
+            <div class="form-group">
+                <label for="city-select">المدينة</label>
+                <select id="city-select">
+                    <option value="tripoli">طرابلس</option>
+                    <option value="benghazi">بنغازي</option>
+                    <option value="misrata">مصراتة</option>
+                    <option value="zawiya">الزاوية</option>
+                    <option value="sebha">سبها</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="role-select">أنت</label>
+                <select id="role-select">
+                    <option value="passenger_yellow">راكب (أبحث عن تاكسي صفراء)</option>
+                    <option value="passenger_iveco">راكب (أبحث عن أفيكو)</option>
+                    <option value="driver_yellow">سائق (تاكسي صفراء)</option>
+                    <option value="driver_iveco">سائق (أفيكو)</option>
+                </select>
+            </div>
+
+            <button id="google-signin-btn" class="btn btn-primary"
+                style="background-color: #4285F4; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="20" height="20"
+                    style="background: white; border-radius: 50%; padding: 2px;">
+                تسجيل الدخول بحساب جوجل
+            </button>
+
+            <button id="start-btn" class="btn btn-primary" style="display: none;">دخول الخريطة 🗺️</button>
+
+            <a href="prayer-times.html" class="btn"
+                style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); margin-top: 1rem; display: block; text-decoration: none; color: white;">عرض
+                مواقيت الصلاة 🕌</a>
+        </div>
+    </div>
+
+    <!-- Prayer Lockout Modal -->
+    <div id="prayer-modal" class="modal-overlay" style="display: none; z-index: 2000; background: rgba(0,0,0,0.95);">
+        <div class="glass-card" style="text-align: center; border-color: #10b981;">
+            <h1 style="font-size: 3rem; margin-bottom: 1rem;">🕌</h1>
+            <h2 style="color: #10b981; margin-bottom: 1rem;">حان وقت الصلاة</h2>
+            <p style="font-size: 1.2rem; color: #fff; margin-bottom: 2rem;">تقبل الله منا ومنكم صالح الأعمال</p>
+            <p id="prayer-name" style="font-size: 1.5rem; font-weight: bold; color: #fbbf24;"></p>
+            <p style="font-size: 0.9rem; color: #ccc; margin-top: 1rem;">سيعود التطبيق للعمل تلقائياً بعد انتهاء الصلاة
+            </p>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    <!-- App Logic -->
+    <script src="app.js"></script>
+</body>
+
+</html>
